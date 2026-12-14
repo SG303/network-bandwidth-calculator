@@ -21,6 +21,21 @@ There is no build step and no external request. The last inputs of each tab are
 kept in `localStorage` (`nbc-wired-v1`, `nbc-wlan-v1`); "Reset" restores the
 defaults.
 
+## Interface
+
+The standalone calculator uses English and follows the system color scheme.
+On narrow screens, tap the result strip to jump to the full recommendation.
+The switch view shows used and free ports, with a port diagram for up to
+four switches. The WLAN view keeps all radio settings and client assignments.
+
+In Netdeck, a same-origin iframe with `data-netdeck="system"`, `"light"` or
+`"dark"` uses the German interface, the host header and the host's bundled
+Inter font. When space permits, the client mix shows each row's peak demand
+and a bar indicating its share of the total. The frame follows theme changes
+without a reload. Opening the calculator in its own window returns to the
+standalone layout. Inputs are shared within the same browser origin and
+are outside Netdeck backups.
+
 ## How it works
 
 - **Client mix**: each row is a client type, a count and a per-client demand in
