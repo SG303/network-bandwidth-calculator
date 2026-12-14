@@ -1,17 +1,31 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+<p align="center"><img src="assets/icon.svg" alt="Network Bandwidth Calculator logo" width="160"></p>
+<h1 align="center">Network Bandwidth Calculator</h1>
+<p align="center"><b>Size switch ports, uplinks and WLAN access points from a client mix</b></p>
+<p align="center"><b>Live:</b> <a href="https://sg303.github.io/network-bandwidth-calculator/">sg303.github.io/network-bandwidth-calculator</a></p>
 
-# Network Bandwidth Calculator
+![Bandwidth calculator with a recommended uplink](assets/screenshot.png)
 
-**Live:** <https://sg303.github.io/network-bandwidth-calculator/>
+> [!NOTE]
+> Personal project, built with AI coding agents under my supervision. Review the code carefully before you use it.
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Run](#run)
+- [Interface](#interface)
+- [How it works](#how-it-works)
+- [Tests](#tests)
+- [Disclaimer](#disclaimer)
+- [Status](#status)
+- [License](#license)
+
+## Overview
 
 A small, dependency-free web tool for network engineers. Enter a typical client
 mix and it estimates the bandwidth needed on switch access ports and uplinks,
 the switch size, and the load on a WLAN access point, including a verdict and
 the recommended number of APs. Every number updates live, so it can be used
 directly in customer conversations to justify sizing decisions.
-
-> [!NOTE]
-> Personal project, built with AI coding agents under my supervision. Review the code carefully before you use it.
 
 ## Run
 
