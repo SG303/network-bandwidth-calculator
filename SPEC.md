@@ -4,7 +4,8 @@ A small, dependency-free static web tool for network engineers. It estimates the
 bandwidth needed on switch access ports / uplinks and on WLAN APs from a typical
 client mix. Purpose: quick, defensible numbers for customer consulting.
 
-**Language: English** — UI, code identifiers, comments and README.
+**Language** — English standalone, German with Swiss spelling (de-CH) in the
+Netdeck frame. Code, comments and documentation are in English.
 
 ## Goals
 
@@ -106,10 +107,9 @@ round trip).
   If utilization of the recommended class > 85%: hint "Low headroom –
   consider the next uplink class."
 - Port count `N = Σ count_i`. Switch size: smallest of 8 / 12 / 24 / 28 / 48 / 52
-  ports with `ports ≥ N × 1.2` (20% reserve). Text: "e.g. 24-port switch
-  (with 20% reserve)". If `N × 1.2 > 52`: several 48-port switches,
-  `count = ceil(N × 1.2 / 48)`, text "e.g. 3 × 48-port switch (with 20%
-  reserve)". The 52-port class is not stacked: its four extra ports are
+  ports with `ports ≥ N × 1.2` (20% reserve). If `N × 1.2 > 52`: use
+  several 48-port switches, `count = ceil(N × 1.2 / 48)`.
+  The 52-port class is not stacked: its four extra ports are
   usually uplink/stacking ports, which every switch of a stack needs.
 
 ### Outputs (display window, figures, details)
@@ -118,17 +118,19 @@ The result plate answers first and folds the rest away (see "UI / UX").
 
 Display window:
 
-- "Recommended uplink" = class, with utilization badge "Utilization X% – OK"
+- "Recommended uplink" = class, with utilization badge "X% · OK"
   (the verdict word of its zone: OK / Borderline / Overloaded) and the scale
   with its 60% / 85% marks
 - "Access port speed" = class + note "1 Gbit/s is enough for standard
   clients" (above 1 Gbit/s: "Highest single-client demand: …")
-- "Required ports" = N + switch size hint
+- "Required ports" = N. "Switch" shows count × size. Used ports = N,
+  free ports = count × size − N. Show two rows of ports per switch for
+  up to four switches. Larger stacks keep the totals without the grid.
 
 Figures:
 
-- "Peak demand (all at once)" = S
-- "Effective uplink load (at X% concurrency)" = E
+- "Peak demand" = S
+- "Effective uplink load (X%)" = E
 
 Details (collapsed):
 
@@ -183,8 +185,7 @@ Default mix (10 × 2 + 5 × 25), concurrency 25%:
     width (+3 dB per halving), clamped to 0–60 dB, because a wider channel
     collects more noise at the same received signal; in RSSI mode the noise
     floor does that. An empty or invalid SNR is left alone.
-  - A link readout under the fields, one line of up to three steps joined
-    by chevrons: "SNR 28 dB" ("+3 dB for 4×4", or "default 25 dB" while the
+  - A link readout under the fields, up to three steps: "SNR 28 dB" ("+3 dB for 4×4", or "default 25 dB" while the
     field is invalid) → "MCS 7" ("64-QAM 5/6") → "432.4 Mbit/s" ("60% of
     720.6 PHY, 2×2 client"; with an override: the override and "manual
     capacity"). The SNR step is left out when it would only repeat the SNR
@@ -330,7 +331,7 @@ The result plate answers first and folds the rest away (see "UI / UX").
 Display window:
 
 - "Recommended APs" (hero)
-- "Utilization" (hero) = `U` of the limiting radio, with colored CSS bar and %
+- "Load on one AP" = `U` of the limiting radio, with colored CSS bar and %
   (cap bar fill at 100% width, keep the real number as text, e.g. "375%")
 - Verdict badge (worst radio)
 - With more than one radio the status note reads "Limiting radio: …"
@@ -351,8 +352,8 @@ Display window:
 
 Figures:
 
-- "Peak demand (all at once)" = D
-- "Effective demand (at X% concurrency)" = E
+- "Peak demand" = D
+- "Effective demand (X%)" = E
 - "AP capacity (usable throughput)" = C of the limiting radio (label becomes
   "Capacity, limiting radio" with more than one radio)
 
@@ -381,15 +382,10 @@ Details (collapsed):
   Note below: "Peak is count × Mbit/s per client, rate is what one client's
   link delivers. Slower clients need more airtime for the same data; the
   airtime of all clients on a radio adds up to its utilization."
-- "Switch port details": "Effective load per AP: …" with badge "Utilization
-  X% – OK" (of the recommended speed, zone colors and verdict words as for
-  the radios), "Minimum for the typical load: X (Y% utilization)", and how
-  the speed leaves room for peaks: when the recommendation is above the
-  minimum, "The radios can deliver up to X per AP. The minimum carries the
-  typical load; Y also leaves room for single peaks."; when both are equal:
-  "The radios can deliver up to X per AP, so Y also leaves room for single
-  peaks." Below: a utilization bar per speed (1 / 2.5 / 5 / 10 Gbit/s) with
-  the recommended one highlighted and the minimum (if different) outlined.
+- "Switch port details": "Effective load per AP: …" with a utilization
+  badge for the recommended speed, the minimum speed for the typical load
+  with its utilization, and a note about peak throughput. The utilization
+  bars highlight the recommendation and underline a different minimum.
 
 ### Acceptance examples (must match exactly)
 
@@ -419,37 +415,34 @@ Details (collapsed):
 
 ## UI / UX
 
-- Header: "Network Bandwidth Calculator", subtitle "Estimate the bandwidth
-  needed for switch ports, uplinks and WLAN".
-- Tab bar (pills): "Switch / wired" | "WLAN". Only one tab visible at a time.
-- Layout: two-column grid (inputs left, results right) ≥ 960 px, stacked below.
-- Result plate, same order on both tabs: a display window with the answers
-  (hero reading with scale, then the readings that follow from it below a
-  rule), a short list of figures (label left, value right) and collapsed
-  `<details>` for tables and comparisons. Warnings always show in the display
-  window, never only inside the details. The details stay as the user left
-  them while the page is open. On the WLAN tab the two hero readings sit side
-  by side and stack when the plate is narrower than 26rem.
-- Input rows (client mix and radio list): numbers sit in recessed readout
-  windows with their unit inside; choices are native selects shown as text
-  with a dotted underline, only as wide as their selected label (CSS
-  `field-sizing: content`, measured in JS where unsupported). No field
-  stretches across the row.
-- Client-mix component: count window (number, min 0, step 1), client type,
-  "Mbit/s each" window (number, min 0, step 0.1), remove button "✕"
+- Standalone header "Network Bandwidth Calculator". A same-origin iframe
+  marked with `data-netdeck` uses the host's header, bundled Inter font and
+  German UI. The attribute value is `system`, `light` or `dark`. A change
+  updates the palette without reloading or resetting the form.
+- Toolbar with "Switch / wired" and "WLAN" tabs and Reset for the active tab.
+- One workspace with inputs left and results right at 960 px or wider.
+  Narrower screens stack the results below the inputs.
+- Both result panels start with the recommendation, utilization and scale.
+  Warnings remain visible outside the collapsible comparisons and tables.
+- Client mix with a live client count, a native type select, count (number,
+  min 0, step 1), Mbit/s each (number, min 0, step 0.1), and a remove button
   (accessible name "Remove row N: <client type>"). The row controls carry
   their row in the accessible name ("Count, row N"). Button "+ Add client
-  type". Same type may appear in multiple rows. Wired rows fit one line.
+  type". Same type may appear in multiple rows. Wired rows fit one line on desktop.
   WLAN rows add a second line: standard, streams and, when the AP has more
   than one radio, "on <radio>". Radio labels there are band and width
   ("5 GHz @ 80 MHz"); radios sharing both get the full label
   ("5 GHz (Wi-Fi 6) @ 80 MHz, 2×2"), identical radios their number
-  ("Radio 2, 5 GHz @ 80 MHz"). Below 560 px the rate and remove button move
-  to a line of their own.
+  ("Radio 2, 5 GHz @ 80 MHz"). At 680 px or below the numeric fields move
+  below the type with their own labels.
+- In Netdeck's desktop layout, the client type is at most 21rem wide.
+  With at least 660 px for the mix, show each row's peak demand beside
+  its inputs. At 800 px, a bar also shows the row's share of total peak
+  demand before concurrency. Empty mixes have no filled bars.
 - The radio list uses three lines per radio: "Radio N" (only with several
   radios), profile "@" channel width and spatial streams, remove; the
   SNR/RSSI switch, the signal window, (RSSI only) the noise floor window and
-  "Set capacity" or the capacity window; the one-line link readout.
+  "Set capacity" or the capacity window; the link readout. Controls wrap on small screens.
 - Everything recalculates live on every input change (no calculate button).
   About a second after the last edit, a polite status summarizes the main
   result for screen readers.
@@ -461,10 +454,8 @@ Details (collapsed):
 - Below 960 px a result strip on the bottom edge repeats the main reading
   ("Recommended uplink" / "Recommended APs", utilization with verdict) while
   the result card is out of view; it links to the results ("Show all
-  results"). Result tables reflow down to 320 px; the per-radio table scrolls
-  inside its own box if it still does not fit (checked again when its details
-  open).
-- `<details>` "Assumptions & notes" per tab: 2–3 sentences explaining the
+  results"). Tables scroll in their own focusable regions if needed.
+- `<details>` "Assumptions & notes" per tab: explain the
   model, stating that all default values are editable and are conservative
   planning values.
 - Footer hint: "All values are planning estimates and do not replace a
@@ -472,16 +463,11 @@ Details (collapsed):
 
 ### Styling / visual identity
 
-The visual identity is owned by the frontend implementation lead working with
-Anthropic's frontend-design skill guidance. Design for the real subject: a
-professional daily tool for network engineers, often opened live in customer
-conversations to justify sizing decisions — precise, calm, trustworthy, with
-the key numbers as clear visual anchors.
+Use Netdeck's single inset surface, grouped lists, thin dividers, compact
+controls and tabular figures. The standalone view uses system fonts and
+follows the OS color scheme. No external requests, webfont downloads or
+CDN assets.
 
-Binding quality floor (everything else is the designer's intentional choice):
-
-- No external requests of any kind (no webfonts, no CDN): deliberate system
-  font stacks; `font-variant-numeric: tabular-nums` for aligned numeric output.
 - Status semantics green (OK) / amber (borderline) / red (overloaded),
   harmonized with the chosen palette, never hue-alone (always combined with
   text labels).
@@ -489,12 +475,12 @@ Binding quality floor (everything else is the designer's intentional choice):
 - Responsive single column < 960 px; visible keyboard focus states;
   `prefers-reduced-motion` respected; body text contrast at least WCAG AA;
   field boundaries at least 3:1; touch targets at least 44 px on phones.
-- Content column `max-width` ~1200 px centered, line lengths < 80 chars.
-- Big result numbers as visual anchors (~1.8rem+ / 700 weight); the figures
-  behind them step back to 1.25rem.
-- Number formatting: English (`Intl.NumberFormat('en-US')`), units "Mbit/s",
-  "Gbit/s" (use Gbit/s when value ≥ 1000), percentages with one decimal below
-  100% and no space: "36.7%"; whole numbers from 100% up: "1500%".
+- Center the standalone workspace at up to 1200 px. Fill the Netdeck frame.
+- The main recommendation uses a 30 px semibold reading. Secondary numbers
+  are right aligned in a compact list.
+- Use en-US number formatting standalone and de-CH in Netdeck. Show Mbit/s
+  below 1000 and Gbit/s from 1000 up, with percentages as "36.7%"
+  below 100% and whole numbers from 100% up.
 
 ## Edge cases (must be handled)
 
@@ -535,7 +521,7 @@ Binding quality floor (everything else is the designer's intentional choice):
 - [x] Inputs persist in localStorage (`nbc-wired-v1`, `nbc-wlan-v1`) across
       reloads; reset works.
 - [x] Responsive single-column layout below 960 px.
-- [x] English UI strings exactly as specified; code/comments in English.
+- [x] English standalone UI, German Netdeck UI, English code and comments.
 - [x] No overengineering: three app files (plus the test file), no
       abstractions beyond what is useful.
 

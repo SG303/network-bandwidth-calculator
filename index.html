@@ -12,53 +12,54 @@
 <body>
   <div class="page">
     <header class="masthead">
-      <div class="brand">
-        <h1>Network Bandwidth Calculator</h1>
-        <p class="subtitle">Estimate the bandwidth needed for switch ports, uplinks and WLAN</p>
-      </div>
-      <div class="tabs" role="tablist" aria-label="Calculators">
-        <button class="tab" type="button" role="tab" id="tab-wired" aria-controls="panel-wired" aria-selected="true">Switch / wired</button>
+      <h1>Network Bandwidth Calculator</h1>
+    </header>
+    <div class="toolbar">
+      <div class="tabs" role="tablist" aria-label="Calculators" data-de-label="Rechner">
+        <button class="tab" type="button" role="tab" id="tab-wired" aria-controls="panel-wired" aria-selected="true" data-de="Switch">Switch / wired</button>
         <button class="tab" type="button" role="tab" id="tab-wlan" aria-controls="panel-wlan" aria-selected="false" tabindex="-1">WLAN</button>
       </div>
-    </header>
+      <button class="reset" type="button" data-reset="wired">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
+        <span data-de="Zurücksetzen">Reset</span>
+      </button>
+    </div>
 
     <main>
       <!-- Switch / wired -->
       <section class="panel" id="panel-wired" role="tabpanel" aria-labelledby="tab-wired">
         <div class="inputs">
+          <p class="undo" id="wired-reset-undo" role="status"><span class="undo-text"></span> <button class="undo-button" type="button" hidden data-de="Rückgängig">Undo</button></p>
           <section class="mix" id="wired-mix" aria-labelledby="wired-mix-title">
-            <h2 class="block-title" id="wired-mix-title">Client mix</h2>
+            <h2 class="block-title" id="wired-mix-title"><span data-de="Client-Mix">Client mix</span> <span class="client-total" id="wired-total"></span></h2>
+            <div class="mix-head" aria-hidden="true"><span data-de="Clienttyp">Client type</span><span data-de="Anzahl">Count</span><span data-de="Mbit/s je Client">Mbit/s each</span><span class="mix-peak" data-de="Spitzenlast">Peak demand</span></div>
             <ul class="mix-rows"></ul>
-            <p class="undo" id="wired-mix-undo" role="status"><span class="undo-text"></span> <button class="undo-button" type="button" hidden>Undo</button></p>
-            <button class="button add-row" type="button">+ Add client type</button>
+            <p class="undo" id="wired-mix-undo" role="status"><span class="undo-text"></span> <button class="undo-button" type="button" hidden data-de="Rückgängig">Undo</button></p>
+            <button class="button add-row" type="button" data-de="+ Clienttyp hinzufügen">+ Add client type</button>
           </section>
 
           <div class="field concurrency">
             <div class="concurrency-head">
-              <label for="wired-concurrency">Concurrency (statistical)</label>
+              <label for="wired-concurrency" data-de="Gleichzeitigkeit">Concurrency</label>
               <output class="concurrency-value" id="wired-concurrency-value" for="wired-concurrency">25%</output>
             </div>
             <input type="range" id="wired-concurrency" min="10" max="100" step="5" value="25" aria-describedby="wired-concurrency-help">
-            <p class="help" id="wired-concurrency-help">Not all clients are active at the same time. Typical for office networks: 20–30%.</p>
+            <p class="help" id="wired-concurrency-help" data-de="Im Büro sind meist 20–30 % der Clients gleichzeitig aktiv.">Typically 20–30% of office clients are active at the same time.</p>
           </div>
 
           <details class="assumptions">
-            <summary>Assumptions &amp; notes</summary>
-            <p>Peak demand is the sum of count × bandwidth for all clients; multiplied by concurrency, it gives the effective uplink load. Uplink and switch size round up to the next common class, the switch size with 20% port reserve. All defaults are editable and deliberately conservative planning values.</p>
+            <summary data-de="Annahmen und Hinweise">Assumptions &amp; notes</summary>
+            <p data-de="Die Spitzenlast ergibt sich aus der Anzahl der Clients je Typ mal Bandbreite, summiert über alle Typen. Die Gleichzeitigkeit bestimmt den Anteil, der den Uplink belastet. Wir runden auf gängige Uplink- und Switchgrössen auf und planen 20 % Portreserve ein. Alle Vorgaben sind konservative, anpassbare Planungswerte.">Peak demand is the sum of count × bandwidth for all clients; multiplied by concurrency, it gives the effective uplink load. Uplink and switch size round up to the next common class, the switch size with 20% port reserve. All defaults are editable and deliberately conservative planning values.</p>
           </details>
-
-          <div class="reset-line">
-            <button class="button reset" type="button" data-reset="wired">Reset</button>
-            <p class="undo" id="wired-reset-undo" role="status"><span class="undo-text"></span> <button class="undo-button" type="button" hidden>Undo</button></p>
-          </div>
         </div>
 
-        <div class="plate" id="wired-results" tabindex="-1" role="region" aria-label="Results">
+        <div class="plate" id="wired-results" tabindex="-1" role="region" aria-label="Results" data-de-label="Ergebnisse">
           <p class="sr-only" id="wired-announce" role="status"></p>
           <div class="primary">
-            <h2 class="reading-label">Recommended uplink</h2>
-            <div class="primary-line">
-              <p class="reading reading--hero" id="wired-uplink">—</p>
+            <h2 class="reading-label" data-de="Empfohlener Uplink">Recommended uplink</h2>
+            <p class="reading reading--hero" id="wired-uplink">—</p>
+            <div class="primary-side">
+              <span class="reading-label" data-de="Auslastung">Utilization</span>
               <span class="badge" id="wired-uplink-badge" hidden></span>
             </div>
             <div class="scale scale--hero" id="wired-uplink-scale" aria-hidden="true">
@@ -71,21 +72,28 @@
             <p class="status-note" id="wired-uplink-note" hidden></p>
             <dl class="answers">
               <div class="answer">
-                <dt>Access port speed</dt>
+                <dt data-de="Access-Port">Access port speed</dt>
                 <dd class="reading" id="wired-access">—</dd>
                 <dd class="reading-note" id="wired-access-note"></dd>
               </div>
               <div class="answer">
-                <dt>Required ports</dt>
+                <dt data-de="Benötigte Ports">Required ports</dt>
                 <dd class="reading" id="wired-ports">—</dd>
-                <dd class="reading-note" id="wired-switch"></dd>
+              </div>
+              <div class="answer">
+                <dt>Switch</dt>
+                <dd class="reading" id="wired-switch">—</dd>
               </div>
             </dl>
+            <div id="port-map" hidden>
+              <div id="port-grid" aria-hidden="true"></div>
+              <div class="port-key"><span id="port-used"></span><span id="port-free"></span></div>
+            </div>
           </div>
 
           <dl class="figures">
             <div class="figure">
-              <dt>Peak demand (all at once)</dt>
+              <dt data-de="Spitzenlast">Peak demand</dt>
               <dd id="wired-peak">—</dd>
             </div>
             <div class="figure">
@@ -96,21 +104,23 @@
 
           <div class="more">
             <details class="more-item">
-              <summary id="wired-compare-title">Utilization by uplink class</summary>
+              <summary id="wired-compare-title" data-de="Uplinks vergleichen">Utilization by uplink class</summary>
               <div class="more-body">
                 <ul class="compare-list" id="wired-compare" aria-labelledby="wired-compare-title"></ul>
               </div>
             </details>
             <details class="more-item">
-              <summary id="wired-breakdown-title">Breakdown by client type</summary>
+              <summary id="wired-breakdown-title" data-de="Bedarf nach Clienttyp">Breakdown by client type</summary>
               <div class="more-body">
-                <table class="breakdown" aria-labelledby="wired-breakdown-title">
-                  <thead>
-                    <tr><th scope="col">Client type</th><th scope="col">Count</th><th scope="col">Mbit/s</th><th scope="col">Subtotal</th></tr>
-                  </thead>
-                  <tbody id="wired-breakdown"></tbody>
-                  <tfoot id="wired-breakdown-total"></tfoot>
-                </table>
+                <div class="table-scroll" role="region" aria-labelledby="wired-breakdown-title">
+                  <table class="breakdown" aria-labelledby="wired-breakdown-title">
+                    <thead>
+                      <tr><th scope="col" data-de="Clienttyp">Client type</th><th scope="col" data-de="Anzahl">Count</th><th scope="col">Mbit/s</th><th scope="col" data-de="Summe">Subtotal</th></tr>
+                    </thead>
+                    <tbody id="wired-breakdown"></tbody>
+                    <tfoot id="wired-breakdown-total"></tfoot>
+                  </table>
+                </div>
               </div>
             </details>
           </div>
@@ -118,12 +128,12 @@
 
         <a class="readout-strip" id="wired-strip" href="#wired-results" hidden>
           <span class="strip-reading">
-            <span class="strip-label">Recommended uplink</span>
+            <span class="strip-label" data-de="Empfohlener Uplink">Recommended uplink</span>
             <span class="strip-value" id="wired-strip-value">—</span>
           </span>
           <span class="strip-side">
             <span class="badge" id="wired-strip-badge" hidden></span>
-            <span class="strip-action"><span class="strip-action-text">Show all results</span><span class="strip-go" aria-hidden="true"></span></span>
+            <span class="strip-action"><span class="strip-action-text" data-de="Alle Ergebnisse">Show all results</span><span class="strip-go" aria-hidden="true"></span></span>
           </span>
         </a>
       </section>
@@ -131,52 +141,49 @@
       <!-- WLAN -->
       <section class="panel" id="panel-wlan" role="tabpanel" aria-labelledby="tab-wlan" hidden>
         <div class="inputs">
+          <p class="undo" id="wlan-reset-undo" role="status"><span class="undo-text"></span> <button class="undo-button" type="button" hidden data-de="Rückgängig">Undo</button></p>
           <section class="mix" id="wlan-mix" aria-labelledby="wlan-mix-title">
-            <h2 class="block-title" id="wlan-mix-title">Client mix</h2>
+            <h2 class="block-title" id="wlan-mix-title"><span data-de="Client-Mix">Client mix</span> <span class="client-total" id="wlan-total"></span></h2>
+            <div class="mix-head" aria-hidden="true"><span data-de="Clienttyp">Client type</span><span data-de="Anzahl">Count</span><span data-de="Mbit/s je Client">Mbit/s each</span><span class="mix-peak" data-de="Spitzenlast">Peak demand</span></div>
             <ul class="mix-rows"></ul>
-            <p class="undo" id="wlan-mix-undo" role="status"><span class="undo-text"></span> <button class="undo-button" type="button" hidden>Undo</button></p>
-            <button class="button add-row" type="button">+ Add client type</button>
+            <p class="undo" id="wlan-mix-undo" role="status"><span class="undo-text"></span> <button class="undo-button" type="button" hidden data-de="Rückgängig">Undo</button></p>
+            <button class="button add-row" type="button" data-de="+ Clienttyp hinzufügen">+ Add client type</button>
           </section>
 
           <div class="field concurrency">
             <div class="concurrency-head">
-              <label for="wlan-concurrency">Concurrency (statistical)</label>
+              <label for="wlan-concurrency" data-de="Gleichzeitigkeit">Concurrency</label>
               <output class="concurrency-value" id="wlan-concurrency-value" for="wlan-concurrency">25%</output>
             </div>
             <input type="range" id="wlan-concurrency" min="10" max="100" step="5" value="25" aria-describedby="wlan-concurrency-help">
-            <p class="help" id="wlan-concurrency-help">Not all clients are active at the same time. Typical for office networks: 20–30%.</p>
+            <p class="help" id="wlan-concurrency-help" data-de="Im Büro sind meist 20–30 % der Clients gleichzeitig aktiv.">Typically 20–30% of office clients are active at the same time.</p>
           </div>
 
           <section class="mix radio-list" id="wlan-radios" aria-labelledby="wlan-radios-title">
-            <h2 class="block-title" id="wlan-radios-title">AP radios</h2>
+            <h2 class="block-title" id="wlan-radios-title" data-de="AP-Funkmodule">AP radios</h2>
             <ul class="mix-rows"></ul>
-            <p class="undo" id="wlan-radios-undo" role="status"><span class="undo-text"></span> <button class="undo-button" type="button" hidden>Undo</button></p>
-            <button class="button add-row" type="button">+ Add radio</button>
+            <p class="undo" id="wlan-radios-undo" role="status"><span class="undo-text"></span> <button class="undo-button" type="button" hidden data-de="Rückgängig">Undo</button></p>
+            <button class="button add-row" type="button" data-de="+ Funkmodul hinzufügen">+ Add radio</button>
             <p class="help is-error" id="wlan-radios-help" hidden></p>
           </section>
 
           <details class="assumptions">
-            <summary>Assumptions &amp; notes</summary>
-            <p>Peak demand is the sum of count × bandwidth for all clients; multiplied by concurrency, it gives the effective load on a radio. The capacity follows from the signal: the SNR (entered directly, or as RSSI minus the noise floor, which rises 3 dB per doubling of the channel width) selects the highest MCS a typical receiver decodes. The client gets the common standard, width and streams of both sides, and 60% of that PHY rate is usable after contention, overhead and retries. 2.4 GHz plans with a lower SNR because interference costs it more than its noise floor shows. Each client type takes the airtime its demand needs at its rate, and the airtime of a radio's clients is its utilization. Up to 60% one AP is enough; above 85% it is overloaded. One AP carries all of its radios, so the radio with the highest requirement sets the recommendation. The switch port per AP is recommended with room for peaks: at least the smallest of 1 / 2.5 / 5 / 10 Gbit/s that carries everything its radios can deliver together. The minimum for the typical load (the effective load of one AP, radios capped at their capacity, at up to 85% utilization) is listed in the switch port details. A 4×4 radio adds 3 dB of link margin for clients with fewer streams; MU-MIMO is not counted.</p>
-            <p>The SNR per MCS is a typical planning value; receivers differ by a few dB. A wider channel collects more noise: in SNR mode the entered SNR drops by 3 dB per doubling of the width (check the field after changing it), in RSSI mode the noise floor does that. All defaults are editable, and a measured capacity can replace the derived one.</p>
+            <summary data-de="Annahmen und Hinweise">Assumptions &amp; notes</summary>
+            <p data-de="Die Spitzenlast je Funkmodul ergibt sich aus der Summe von Anzahl mal Bandbreite. Die Gleichzeitigkeit bestimmt die effektive Last. Das SNR (direkt oder RSSI minus Rauschpegel) bestimmt den MCS. Client und AP nutzen den gemeinsamen Standard, die Kanalbreite und die Datenströme. Nutzbar sind 60 % der PHY-Rate. Für 2.4 GHz gilt wegen Störungen ein tieferes SNR. Die Airtime aller Clients ergibt die Auslastung des Funkmoduls. Bis 60 % reicht ein AP, über 85 % gilt das Modul als überlastet. Das Modul mit dem höchsten Bedarf bestimmt die AP-Anzahl. Der empfohlene Switchport berücksichtigt auch die Spitzen aller Funkmodule. Das Minimum für die typische Last bei höchstens 85 % Auslastung steht in den Portdetails. Ein 4×4-Modul bringt Clients mit weniger Datenströmen 3 dB zusätzliche Reserve. MU-MIMO fliesst nicht ein.">Peak demand is the sum of count × bandwidth for all clients; multiplied by concurrency, it gives the effective load on a radio. The capacity follows from the signal: the SNR (entered directly, or as RSSI minus the noise floor, which rises 3 dB per doubling of the channel width) selects the highest MCS a typical receiver decodes. The client gets the common standard, width and streams of both sides, and 60% of that PHY rate is usable after contention, overhead and retries. 2.4 GHz plans with a lower SNR because interference costs it more than its noise floor shows. Each client type takes the airtime its demand needs at its rate, and the airtime of a radio's clients is its utilization. Up to 60% one AP is enough; above 85% it is overloaded. One AP carries all of its radios, so the radio with the highest requirement sets the recommendation. The switch port per AP is recommended with room for peaks: at least the smallest of 1 / 2.5 / 5 / 10 Gbit/s that carries everything its radios can deliver together. The minimum for the typical load (the effective load of one AP, radios capped at their capacity, at up to 85% utilization) is listed in the switch port details. A 4×4 radio adds 3 dB of link margin for clients with fewer streams; MU-MIMO is not counted.</p>
+            <p data-de="Das nötige SNR je MCS hängt vom Empfänger ab. Bei doppelter Kanalbreite sinkt das SNR um 3 dB. Im RSSI-Modus steigt stattdessen der automatische Rauschpegel um 3 dB. Alle Vorgaben sind anpassbar. Ein Messwert kann die berechnete Kapazität ersetzen.">The SNR per MCS is a typical planning value; receivers differ by a few dB. A wider channel collects more noise: in SNR mode the entered SNR drops by 3 dB per doubling of the width (check the field after changing it), in RSSI mode the noise floor does that. All defaults are editable, and a measured capacity can replace the derived one.</p>
           </details>
-
-          <div class="reset-line">
-            <button class="button reset" type="button" data-reset="wlan">Reset</button>
-            <p class="undo" id="wlan-reset-undo" role="status"><span class="undo-text"></span> <button class="undo-button" type="button" hidden>Undo</button></p>
-          </div>
         </div>
 
-        <div class="plate" id="wlan-results" tabindex="-1" role="region" aria-label="Results">
+        <div class="plate" id="wlan-results" tabindex="-1" role="region" aria-label="Results" data-de-label="Ergebnisse">
           <p class="sr-only" id="wlan-announce" role="status"></p>
-          <div class="primary primary--split">
+          <div class="primary">
             <div class="primary-main">
-              <h2 class="reading-label">Recommended APs</h2>
+              <h2 class="reading-label" data-de="Empfohlene Access Points">Recommended APs</h2>
               <p class="reading reading--hero" id="wlan-aps">—</p>
             </div>
             <div class="primary-side">
-              <h2 class="reading-label">Utilization</h2>
-              <p class="reading reading--hero" id="wlan-utilization">—</p>
+              <span class="reading-label" data-de="Last bei einem AP">Load on one AP</span>
+              <p class="reading" id="wlan-utilization">—</p>
             </div>
             <div class="scale scale--hero" id="wlan-scale" aria-hidden="true">
               <div class="scale-track"><div class="scale-fill"></div></div>
@@ -190,7 +197,7 @@
             <p class="status-note" id="wlan-link-note" hidden></p>
             <dl class="answers">
               <div class="answer">
-                <dt>Switch port per AP</dt>
+                <dt data-de="Switchport pro AP">Switch port per AP</dt>
                 <dd class="reading" id="wlan-port">—</dd>
                 <dd class="reading-note" id="wlan-port-note"></dd>
               </div>
@@ -200,7 +207,7 @@
 
           <dl class="figures">
             <div class="figure">
-              <dt>Peak demand (all at once)</dt>
+              <dt data-de="Spitzenlast">Peak demand</dt>
               <dd id="wlan-peak">—</dd>
             </div>
             <div class="figure">
@@ -215,46 +222,48 @@
 
           <div class="more">
             <details class="more-item">
-              <summary id="wlan-radio-title">Load by radio</summary>
+              <summary id="wlan-radio-title" data-de="Last je Funkmodul">Load by radio</summary>
               <div class="more-body">
                 <div class="table-scroll" role="region" aria-labelledby="wlan-radio-title">
-                <table class="breakdown breakdown--radio" aria-labelledby="wlan-radio-title">
-                  <thead>
-                    <tr>
-                      <th scope="col">Radio</th>
-                      <th scope="col">Effective<br><span class="th-unit">Mbit/s</span></th>
-                      <th scope="col">Capacity<br><span class="th-unit">Mbit/s</span></th>
-                      <th scope="col">Utilization</th>
-                      <th scope="col">APs</th>
-                    </tr>
-                  </thead>
-                  <tbody id="wlan-radio-table"></tbody>
-                </table>
+                  <table class="breakdown breakdown--radio" aria-labelledby="wlan-radio-title">
+                    <thead>
+                      <tr>
+                        <th scope="col" data-de="Funkmodul">Radio</th>
+                        <th scope="col"><span data-de="Effektiv">Effective</span><br><span class="th-unit">Mbit/s</span></th>
+                        <th scope="col"><span data-de="Kapazität">Capacity</span><br><span class="th-unit">Mbit/s</span></th>
+                        <th scope="col" data-de="Auslastung">Utilization</th>
+                        <th scope="col">APs</th>
+                      </tr>
+                    </thead>
+                    <tbody id="wlan-radio-table"></tbody>
+                  </table>
                 </div>
-                <p class="plate-note">Capacity is per radio, and "per client" is that capacity divided by the radio's clients. A dual-band AP (2.4 + 5/6 GHz) adds the capacity of its second radio. One AP is recommended up to 60% utilization per radio.</p>
-                <p class="plate-note" id="wlan-streams-note" hidden>4×4 with clients of fewer streams: 3 dB more link margin is added to their SNR, roughly one MCS step or 20% more range at the cell edge. Many 4×4 APs need PoE+ (802.3at) or 802.3bt to run all radios at full power — check the datasheet.</p>
+                <p class="plate-note" data-de="Die Kapazität pro Client ist die Kapazität des Funkmoduls geteilt durch die Anzahl seiner Clients. Ein Dualband-AP nutzt beide Funkmodule. Bis 60 % Auslastung je Modul reicht ein AP.">Capacity is per radio, and "per client" is that capacity divided by the radio's clients. A dual-band AP (2.4 + 5/6 GHz) adds the capacity of its second radio. One AP is recommended up to 60% utilization per radio.</p>
+                <p class="plate-note" id="wlan-streams-note" hidden data-de="Ein 4×4-Modul bringt Clients mit weniger Datenströmen 3 dB mehr Reserve. Das entspricht etwa einer MCS-Stufe oder 20 % mehr Reichweite am Zellenrand. Viele 4×4-APs brauchen PoE+ (802.3at) oder 802.3bt für volle Leistung. Prüfe das Datenblatt.">4×4 with clients of fewer streams: 3 dB more link margin is added to their SNR, roughly one MCS step or 20% more range at the cell edge. Many 4×4 APs need PoE+ (802.3at) or 802.3bt to run all radios at full power — check the datasheet.</p>
               </div>
             </details>
             <details class="more-item">
-              <summary id="wlan-clients-title">Airtime by client type</summary>
+              <summary id="wlan-clients-title" data-de="Airtime je Clienttyp">Airtime by client type</summary>
               <div class="more-body">
-                <table class="breakdown breakdown--radio breakdown--clients" aria-labelledby="wlan-clients-title">
-                  <thead>
-                    <tr>
-                      <th scope="col">Client type</th>
-                      <th scope="col">Peak<br><span class="th-unit">Mbit/s</span></th>
-                      <th scope="col">Rate<br><span class="th-unit">Mbit/s</span></th>
-                      <th scope="col">Airtime<br><span class="th-unit">of its radio</span></th>
-                    </tr>
-                  </thead>
-                  <tbody id="wlan-clients"></tbody>
-                  <tfoot id="wlan-clients-total"></tfoot>
-                </table>
-                <p class="plate-note">Peak is count × Mbit/s per client, rate is what one client's link delivers. Slower clients need more airtime for the same data; the airtime of all clients on a radio adds up to its utilization.</p>
+                <div class="table-scroll" role="region" aria-labelledby="wlan-clients-title">
+                  <table class="breakdown breakdown--radio breakdown--clients" aria-labelledby="wlan-clients-title">
+                    <thead>
+                      <tr>
+                        <th scope="col" data-de="Clienttyp">Client type</th>
+                        <th scope="col"><span data-de="Spitze">Peak</span><br><span class="th-unit">Mbit/s</span></th>
+                        <th scope="col"><span data-de="Datenrate">Rate</span><br><span class="th-unit">Mbit/s</span></th>
+                        <th scope="col">Airtime<br><span class="th-unit" data-de="je Funkmodul">of its radio</span></th>
+                      </tr>
+                    </thead>
+                    <tbody id="wlan-clients"></tbody>
+                    <tfoot id="wlan-clients-total"></tfoot>
+                  </table>
+                </div>
+                <p class="plate-note" data-de="Die Spitzenlast ist die Clientanzahl mal Bandbreite. Die Datenrate gilt pro Client. Langsamere Clients benötigen für dieselbe Datenmenge mehr Airtime. Die gesamte Airtime ergibt die Auslastung des Funkmoduls.">Peak is count × Mbit/s per client, rate is what one client's link delivers. Slower clients need more airtime for the same data; the airtime of all clients on a radio adds up to its utilization.</p>
               </div>
             </details>
             <details class="more-item">
-              <summary id="wlan-port-title">Switch port details</summary>
+              <summary id="wlan-port-title" data-de="Switchport im Detail">Switch port details</summary>
               <div class="more-body port">
                 <div class="primary-line">
                   <p class="reading-note" id="wlan-port-load"></p>
@@ -262,7 +271,7 @@
                 </div>
                 <p class="reading-note" id="wlan-port-minimum"></p>
                 <p class="reading-note" id="wlan-port-peaks"></p>
-                <ul class="compare-list" id="wlan-port-compare" aria-label="Utilization by port speed"></ul>
+                <ul class="compare-list" id="wlan-port-compare" aria-label="Utilization by port speed" data-de-label="Auslastung je Portgeschwindigkeit"></ul>
               </div>
             </details>
           </div>
@@ -270,45 +279,48 @@
 
         <a class="readout-strip" id="wlan-strip" href="#wlan-results" hidden>
           <span class="strip-reading">
-            <span class="strip-label">Recommended APs</span>
+            <span class="strip-label" data-de="Empfohlene Access Points">Recommended APs</span>
             <span class="strip-value" id="wlan-strip-value">—</span>
           </span>
           <span class="strip-side">
             <span class="badge" id="wlan-strip-badge" hidden></span>
-            <span class="strip-action"><span class="strip-action-text">Show all results</span><span class="strip-go" aria-hidden="true"></span></span>
+            <span class="strip-action"><span class="strip-action-text" data-de="Alle Ergebnisse">Show all results</span><span class="strip-go" aria-hidden="true"></span></span>
           </span>
         </a>
       </section>
     </main>
 
     <footer class="footer">
-      <p>All values are planning estimates and do not replace a measurement.</p>
+      <p data-de="Planungswerte ersetzen keine Messung. Die Eingaben bleiben im Browser und sind nicht Teil der Netdeck-Sicherung.">All values are planning estimates and do not replace a measurement.</p>
     </footer>
   </div>
 
   <template id="mix-row-template">
     <li class="mix-row">
+      <select class="pick pick--title" name="type"></select>
       <label class="win win--count">
-        <span class="sr-only">Count</span>
+        <span class="sr-only" data-de="Anzahl">Count</span>
         <input class="win-input" type="number" name="count" min="0" step="1" inputmode="numeric">
       </label>
-      <select class="pick pick--title" name="type"></select>
+      <label class="win win--rate">
+        <span class="sr-only" data-de="Mbit/s je Client">Mbit/s per client</span>
+        <input class="win-input" type="number" name="mbps" min="0" step="0.1" inputmode="decimal">
+      </label>
+      <span class="mix-peak">
+        <span class="sr-only" data-de="Spitzenlast">Peak demand</span>
+        <span class="peak-value"></span>
+      </span>
+      <button class="remove-row" type="button" aria-label="Remove row"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <div class="mix-spec">
         <span class="spec-group spec-client">
           <select class="pick" name="client" aria-label="Client Wi-Fi standard"></select>
           <select class="pick" name="clientStreams" aria-label="Client spatial streams"></select>
         </span>
         <span class="spec-group spec-radio">
-          <span class="pick-joint" aria-hidden="true">on</span>
-          <select class="pick pick--band" name="radio" aria-label="Radio"></select>
+          <span class="pick-joint" aria-hidden="true" data-de="auf">on</span>
+          <select class="pick" name="radio" aria-label="Radio"></select>
         </span>
       </div>
-      <label class="win win--rate">
-        <span class="sr-only">Mbit/s per client</span>
-        <input class="win-input" type="number" name="mbps" min="0" step="0.1" inputmode="decimal">
-        <span class="win-unit" aria-hidden="true">Mbit/s each</span>
-      </label>
-      <button class="remove-row" type="button" aria-label="Remove row">✕</button>
     </li>
   </template>
 
@@ -316,14 +328,14 @@
     <li class="mix-row">
       <div class="radio-line">
         <span class="radio-name"></span>
-        <select class="pick pick--title" name="profile" aria-label="Band and standard"></select>
+        <select class="pick pick--title" name="profile" aria-label="Band and standard" data-de-label="Band und Standard"></select>
         <span class="pick-pair">
           <span class="pick-joint" aria-hidden="true">@</span>
-          <select class="pick" name="width" aria-label="Channel width"></select>
+          <select class="pick" name="width" aria-label="Channel width" data-de-label="Kanalbreite"></select>
         </span>
-        <select class="pick" name="streams" aria-label="Spatial streams"></select>
+        <select class="pick" name="streams" aria-label="Spatial streams" data-de-label="Datenströme"></select>
       </div>
-      <button class="remove-row" type="button" aria-label="Remove radio">✕</button>
+      <button class="remove-row" type="button" aria-label="Remove radio"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <div class="radio-signal">
         <fieldset class="cell--mode">
           <legend class="sr-only">Signal</legend>
@@ -338,15 +350,15 @@
           <span class="win-unit signal-unit">dB</span>
         </label>
         <label class="win-field cell--noise">
-          <span>Noise</span>
+          <span data-de="Rauschpegel">Noise</span>
           <span class="win">
             <input class="win-input" type="number" name="noise" step="1" inputmode="decimal">
             <span class="win-unit">dBm</span>
           </span>
         </label>
-        <button class="text-button" type="button" name="override" title="Replace the derived capacity with a measured value">Set capacity</button>
+        <button class="text-button" type="button" name="override" title="Replace the derived capacity with a measured value" data-de-title="Berechnete Kapazität durch einen Messwert ersetzen" data-de="Kapazität festlegen">Set capacity</button>
         <label class="win-field cell--capacity" hidden>
-          <span>Capacity</span>
+          <span data-de="Kapazität">Capacity</span>
           <span class="win">
             <input class="win-input" type="number" name="capacity" min="0" step="1" inputmode="decimal" placeholder="auto">
             <span class="win-unit">Mbit/s</span>

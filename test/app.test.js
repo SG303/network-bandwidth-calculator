@@ -687,3 +687,17 @@ test('radio choices in the client mix are short unless radios share band and wid
     ['Radio 1, 5 GHz @ 80 MHz', 'Radio 2, 5 GHz @ 80 MHz', '6 GHz @ 160 MHz'],
   );
 });
+
+test('port map shows actual free ports after switch sizing, including spare ports from rounding', () => {
+  const wired = app.calcWired(app.DEFAULTS.wired);
+  assert.deepEqual(app.portLayout(wired.clients, wired.switchSize), { total: 24, free: 9, columns: 12 });
+  assert.deepEqual(app.portLayout(43, app.recommendSwitch(43)), { total: 52, free: 9, columns: 26 });
+  assert.deepEqual(app.portLayout(44, app.recommendSwitch(44)), { total: 96, free: 52, columns: 24 });
+});
+
+test('large stacks keep exact port totals without drawing an unbounded grid', () => {
+  const layout = (n) => app.portLayout(n, app.recommendSwitch(n));
+  assert.deepEqual(layout(160), { total: 192, free: 32, columns: 24 });
+  assert.deepEqual(layout(161), { total: 240, free: 79, columns: 0 });
+  assert.deepEqual(layout(1000000), { total: 1200000, free: 200000, columns: 0 });
+});
