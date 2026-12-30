@@ -416,8 +416,7 @@ Details (collapsed):
 ## UI / UX
 
 - Standalone header "Network Bandwidth Calculator". A same-origin iframe
-  marked with `data-netdeck` uses the host's header, bundled Inter font and
-  German UI. The attribute value is `system`, `light` or `dark`. A change
+  marked with `data-netdeck` uses the host's header and German UI. The attribute value is `system`, `light` or `dark`. A change
   updates the palette without reloading or resetting the form.
 - Toolbar with "Switch / wired" and "WLAN" tabs and Reset for the active tab.
 - One workspace with inputs left and results right at 960 px or wider.
@@ -464,9 +463,11 @@ Details (collapsed):
 ### Styling / visual identity
 
 Use Netdeck's single inset surface, grouped lists, thin dividers, compact
-controls and tabular figures. The standalone view uses system fonts and
-follows the OS color scheme. No external requests, webfont downloads or
-CDN assets.
+controls and one monospace typeface, JetBrains Mono, so that figures line up.
+The font lies in `assets/` and is loaded from there in both views, also via
+`file://`. The colors are those of the shared app standard (graphite, blue only
+as a signal). A 3 px bar marks what is selected. The standalone view follows
+the OS color scheme. No external requests or CDN assets.
 
 - Status semantics green (OK) / amber (borderline) / red (overloaded),
   harmonized with the chosen palette, never hue-alone (always combined with

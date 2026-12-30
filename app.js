@@ -1731,10 +1731,6 @@ function setupEmbed() {
     for (const el of scope.querySelectorAll('[data-de-label]')) el.setAttribute('aria-label', el.dataset.deLabel);
     for (const el of scope.querySelectorAll('[data-de-title]')) el.title = el.dataset.deTitle;
   }
-  // Reuse the shell's bundled font without a second copy or external request.
-  for (const face of window.parent.document.fonts) {
-    if (face.family.includes('Inter')) document.fonts.add(face);
-  }
 }
 
 function init() {
