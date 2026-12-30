@@ -43,8 +43,7 @@ The switch view shows used and free ports, with a port diagram for up to
 four switches. The WLAN view keeps all radio settings and client assignments.
 
 In Netdeck, a same-origin iframe with `data-netdeck="system"`, `"light"` or
-`"dark"` uses the German interface, the host header and the host's bundled
-Inter font. When space permits, the client mix shows each row's peak demand
+`"dark"` uses the German interface, and the host header. When space permits, the client mix shows each row's peak demand
 and a bar indicating its share of the total. The frame follows theme changes
 without a reload. Opening the calculator in its own window returns to the
 standalone layout. Inputs are shared within the same browser origin and
@@ -115,3 +114,6 @@ rely on it. See [LICENSE](LICENSE) for the warranty terms.
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+The bundled font JetBrains Mono is licensed under the
+[SIL Open Font License 1.1](assets/jetbrains-mono-LICENSE.txt).

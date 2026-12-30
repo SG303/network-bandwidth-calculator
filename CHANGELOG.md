@@ -9,6 +9,8 @@
 
 ### Changed
 
+- Take over the shared look of my apps: warm graphite, JetBrains Mono and a blue
+  bar for the selected tab. The font is bundled.
 - Use a responsive Netdeck-style workspace with light and dark palettes,
   live client totals and a shared toolbar for both calculators.
 - Show each row's peak demand next to the per-client rate in Netdeck,
