@@ -43,7 +43,8 @@ The switch view shows used and free ports, with a port diagram for up to
 four switches. The WLAN view keeps all radio settings and client assignments.
 
 In Netdeck, a same-origin iframe with `data-netdeck="system"`, `"light"` or
-`"dark"` uses the German interface and the host header. When space permits,
+`"dark"` uses the host header and the German interface, or the English one
+with `data-language="en"`. When space permits,
 the client mix shows each row's peak demand and a bar indicating its share of
 the total. The frame follows theme changes without a reload. Opening the calculator in its own window returns to the
 standalone layout. Inputs are shared within the same browser origin and

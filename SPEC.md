@@ -4,8 +4,8 @@ A small, dependency-free static web tool for network engineers. It estimates the
 bandwidth needed on switch access ports / uplinks and on WLAN APs from a typical
 client mix. Purpose: quick, defensible numbers for customer consulting.
 
-**Language** — English standalone, German with Swiss spelling (de-CH) in the
-Netdeck frame. Code, comments and documentation are in English.
+**Language** — English standalone; in the Netdeck frame German with Swiss
+spelling (de-CH) or, with `data-language="en"`, English. Code, comments and documentation are in English.
 
 ## Goals
 
@@ -416,7 +416,7 @@ Details (collapsed):
 ## UI / UX
 
 - Standalone header "Network Bandwidth Calculator". A same-origin iframe
-  marked with `data-netdeck` uses the host's header and German UI. The attribute value is `system`, `light` or `dark`. A change
+  marked with `data-netdeck` uses the host's header and the language in `data-language` (`en`, otherwise German). The attribute value is `system`, `light` or `dark`. A change
   updates the palette without reloading or resetting the form.
 - Toolbar with "Switch / wired" and "WLAN" tabs and Reset for the active tab.
 - One workspace with inputs left and results right at 960 px or wider.
@@ -479,7 +479,7 @@ the OS color scheme. No external requests or CDN assets.
 - Center the standalone workspace at up to 1200 px. Fill the Netdeck frame.
 - The main recommendation uses a 30 px semibold reading. Secondary numbers
   are right aligned in a compact list.
-- Use en-US number formatting standalone and de-CH in Netdeck. Show Mbit/s
+- Use en-US number formatting in English and de-CH in German. Show Mbit/s
   below 1000 and Gbit/s from 1000 up, with percentages as "36.7%"
   below 100% and whole numbers from 100% up.
 
@@ -522,7 +522,7 @@ the OS color scheme. No external requests or CDN assets.
 - [x] Inputs persist in localStorage (`nbc-wired-v1`, `nbc-wlan-v1`) across
       reloads; reset works.
 - [x] Responsive single-column layout below 960 px.
-- [x] English standalone UI, German Netdeck UI, English code and comments.
+- [x] English standalone UI, German or English Netdeck UI, English code and comments.
 - [x] No overengineering: three app files (plus the test file), no
       abstractions beyond what is useful.
 

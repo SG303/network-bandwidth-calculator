@@ -6,6 +6,7 @@
 
 - Show used and free switch ports and a diagram for up to four switches.
 - Support Netdeck's German interface and theme in its same-origin frame.
+- Show the English interface in the Netdeck frame when Netdeck is set to English.
 
 ### Changed
 

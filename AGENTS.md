@@ -36,8 +36,9 @@ few minutes.
 - Saved inputs live in `localStorage` under versioned keys (`nbc-wired-v1`,
   `nbc-wlan-v1`); bump the key when the stored format changes incompatibly.
 - UI work: use the frontend-design skill. Keep the standalone UI in English
-  and the same-origin Netdeck frame in German (de-CH). The frame attribute
-  `data-netdeck` supplies the theme. Keep both modes offline and preserve
+  and the same-origin Netdeck frame in the language of Netdeck. The frame attribute
+  `data-netdeck` supplies the theme and `data-language="en"` selects English; without it
+  the frame is German (de-CH). Keep both modes offline and preserve
   all WLAN controls in both.
 
 ## Deviations from baseline
