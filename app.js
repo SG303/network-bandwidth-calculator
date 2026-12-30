@@ -2,7 +2,9 @@
 
 // Only the same-origin Netdeck frame opts in. Direct links stay standalone.
 const embedded = typeof window !== 'undefined' && !!window.frameElement?.hasAttribute('data-netdeck');
-const t = (english, german) => embedded ? german : english;
+// Netdeck says which language its user chose; without a word from it the frame is German.
+const german = embedded && window.frameElement.dataset.language !== 'en';
+const t = (inEnglish, inGerman) => german ? inGerman : inEnglish;
 
 /* ------------------------------------------------------------------ *
  * Constants
@@ -903,7 +905,7 @@ function renderWired() {
   setStrip('wired', uplinkReading, hasUplink ? `${formatPercent(uplink.utilization)} ${VERDICT_SHORT[utilizationZone(uplink.utilization)]}` : '', hasUplink ? utilizationZone(uplink.utilization) : '');
 
   if (empty) return EMPTY_TEXT;
-  if (embedded) {
+  if (german) {
     const summary = hasUplink
       ? `Empfohlener Uplink ${uplinkReading.num} ${uplinkReading.unit}, Auslastung ${formatPercent(uplink.utilization)}.`
       : 'Bedarf über 100 Gbit/s.';
@@ -955,7 +957,7 @@ function renderWlan() {
 
   if (empty) return EMPTY_TEXT;
   const port = r.port && r.port.gbps !== null ? ` ${t('Switch port per AP', 'Switchport pro AP')} ${formatRateText(r.port.gbps * 1000)}.` : '';
-  if (embedded) return `Empfohlene APs ${formatNumber(r.aps, 0)}, Auslastung ${formatPercent(r.utilization)}, `
+  if (german) return `Empfohlene APs ${formatNumber(r.aps, 0)}, Auslastung ${formatPercent(r.utilization)}, `
     + `${VERDICT_SHORT[r.verdict]}. Effektive Last ${formatRateText(r.effective)}.${port}`;
   return `Recommended APs ${formatNumber(r.aps, 0)}, utilization ${formatPercent(r.utilization)}, `
     + `${VERDICT_SHORT[r.verdict]}. Effective demand ${formatRateText(r.effective)}.${port}`;
@@ -970,7 +972,7 @@ function renderApPort(result) {
     ? t(`One port per AP, ${formatNumber(result.aps, 0)} in total. `, `Ein Port pro AP, insgesamt ${formatNumber(result.aps, 0)}. `)
     : '';
   if (hasPort) {
-    const cable = embedded ? port.cabling.replace('or better', 'oder besser').replace('up to', 'bis') : port.cabling;
+    const cable = german ? port.cabling.replace('or better', 'oder besser').replace('up to', 'bis') : port.cabling;
     $('wlan-port-note').textContent = `${count}${t('Cabling for 100 m', 'Kabel für 100 m')}: ${cable}`;
   } else $('wlan-port-note').textContent = '';
 
@@ -1019,7 +1021,7 @@ function renderLinkNote(result) {
   if (result.unreachable.length) {
     const count = result.unreachable.reduce((sum, x) => sum + x.count, 0);
     const radio = result.radios.find((x) => x.id === result.unreachable[0].radio);
-    if (embedded) {
+    if (german) {
       const who = count === 1 ? '1 Client kann' : `${formatNumber(count, 0)} Clients können`;
       setNote(note, `${who} keine Verbindung herstellen. ${bandNeeds(radio.profile)}. `
         + 'Wähle ein anderes Funkmodul oder einen anderen WLAN-Standard. Dieser Bedarf ist nicht eingerechnet.', 'crit');
@@ -1031,7 +1033,7 @@ function renderLinkNote(result) {
   }
   const weak = result.radios.find((x) => x.belowFloor);
   if (weak) {
-    if (embedded) {
+    if (german) {
       setNote(note, `${weak.label} – SNR unter ${MCS_TABLE[0].snr} dB. Die Planung verwendet MCS 0. Verbindungsabbrüche sind möglich.`, 'warn');
       return;
     }
@@ -1713,7 +1715,6 @@ function setupReset() {
 
 function setupEmbed() {
   const root = document.documentElement;
-  root.lang = 'de-CH';
   root.classList.add('embedded');
   const frame = window.frameElement;
   const syncTheme = () => {
@@ -1723,8 +1724,11 @@ function setupEmbed() {
   syncTheme();
   new MutationObserver(syncTheme).observe(frame, { attributeFilter: ['data-netdeck'] });
 
-  document.title = 'Bandbreitenrechner';
   document.querySelector('.masthead').hidden = true;
+  if (!german) return;
+
+  root.lang = 'de-CH';
+  document.title = 'Bandbreitenrechner';
   const templates = Array.from(document.querySelectorAll('template'), (el) => el.content);
   for (const scope of [document, ...templates]) {
     for (const el of scope.querySelectorAll('[data-de]')) el.textContent = el.dataset.de;
